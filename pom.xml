@@ -21,7 +21,7 @@
 		<tag>HEAD</tag>
 	</scm>
 	<properties>
-		<java.version>21</java.version>
+		<java.version>25</java.version>
 		<awssdkv1.version>1.12.386</awssdkv1.version>
 		<openapi-generator-version>7.15.0</openapi-generator-version>
 	</properties>
@@ -186,6 +186,13 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<image>
+						<env>
+							<JAVA_TOOL_OPTIONS>--add-modules=java.instrument --add-opens=java.base/java.lang=ALL-UNNAMED</JAVA_TOOL_OPTIONS>
+						</env>
+					</image>
+				</configuration>
 			</plugin>
 			<plugin>
 				<groupId>org.jacoco</groupId>
@@ -266,10 +273,6 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<configuration>
-					<source>21</source>
-					<target>21</target>
-				</configuration>
 			</plugin>
 		</plugins>
 	</build>

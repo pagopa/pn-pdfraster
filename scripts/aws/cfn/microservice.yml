@@ -107,6 +107,11 @@ Parameters:
     Description: 'System properties and parameters for the JVM'
     Default: ''
 
+  JavaVersion:
+    Type: String
+    Description: 'Java version used for OTEL injection'
+    Default: '25'
+
   PnPdfRasterParameters:
     Type: String
     Description: 'SSM Parameter'
@@ -239,6 +244,7 @@ Resources:
         MinTasksNumber: !Ref MinTasksNumber
         MaxTasksNumber: !Ref MaxTasksNumber
         JavaToolOptions: !Ref JavaToolOptions
+        JavaVersion: !Ref JavaVersion
         CpuArchitecture: !Ref CpuArchitecture
         HealthCheckTimeout: 15
         HealthCheckInterval: 120
